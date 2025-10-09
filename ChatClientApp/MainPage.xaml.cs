@@ -1,14 +1,17 @@
 ﻿using System.Net.Http.Json;
+using System.Web;
 
 namespace ChatClientApp
 {
     public partial class MainPage : ContentPage
     {
-
+        DateTime lastChatRefresh;
         IDispatcherTimer timer;
         public MainPage()
         {
             InitializeComponent();
+            //zainicjuj zmienną lastChatRefresh jakąś bardzo starą datą
+            lastChatRefresh = DateTime.UnixEpoch;
             //swtorzenie timera do odświeżania historii
             timer = Application.Current.Dispatcher.CreateTimer();
             //ustawienie interwału na 1 sekundę
@@ -37,13 +40,15 @@ namespace ChatClientApp
         }
         private void GetHistory()
         {
+            //wygeneruj timestamp w formacie bezpiecznym dla URL
+            string timestamp = lastChatRefresh.ToString("o");
             //blok using żeby automatycznie zamknąć klienta po zakończeniu
             using (HttpClient client = new HttpClient())
             {
                 //ustawienie adresu bazowego
                 client.BaseAddress = new Uri("https://localhost:7191/");
                 //wykonanie żądania GET do endpointu /chat
-                HttpResponseMessage response = client.GetAsync("chat").Result;
+                HttpResponseMessage response = client.GetAsync("chat?timestamp="+timestamp).Result;
                 //parsuj odpowiedź jako listę obiektów typu ChatMessage
                 List<ChatMessage> messages = response.Content.ReadFromJsonAsync<List<ChatMessage>>().Result
                                                                 ?? new List<ChatMessage>();
@@ -56,6 +61,8 @@ namespace ChatClientApp
                 }
             }
             ChatScrollView.ScrollToAsync(ChatHistory, ScrollToPosition.End, true);
+            //aktualizujemy lastChatRefresh na aktualny czas
+            lastChatRefresh = DateTime.Now;
         }
     }
 }
