@@ -34,9 +34,27 @@ namespace ChatClientApp
             //resetuję entry
             ChatEntry.Text = string.Empty;
             //placeholder - lokalne demo
-            Label messageLabel = new Label();
-            messageLabel.Text = userName + ": " + message;
-            ChatHistory.Children.Add(messageLabel);
+            //Label messageLabel = new Label();
+            //messageLabel.Text = userName + ": " + message;
+            //ChatHistory.Children.Add(messageLabel);
+            using(HttpClient client = new HttpClient())
+            {
+                //ustawienie adresu bazowego
+                client.BaseAddress = new Uri("https://localhost:7191/");
+                //stwórz obiekt ChatMessage
+                ChatMessage chatMessage = new ChatMessage
+                {
+                    Author = userName,
+                    Content = message,
+                    Timestamp = DateTime.Now
+                };
+                //wyślij wiadomość jako JSON do endpointu /chat
+                HttpResponseMessage response = client.PostAsJsonAsync("chat", chatMessage).Result;
+                if(!response.IsSuccessStatusCode)
+                {
+                    DisplayAlert("Error", "Failed to send message", "OK");
+                }
+            }
         }
         private void GetHistory()
         {
