@@ -40,7 +40,7 @@ namespace ChatClientApp
             using(HttpClient client = new HttpClient())
             {
                 //ustawienie adresu bazowego
-                client.BaseAddress = new Uri("https://localhost:7191/");
+                client.BaseAddress = new Uri("http://192.168.6.25:5000/");
                 //stwórz obiekt ChatMessage
                 ChatMessage chatMessage = new ChatMessage
                 {
@@ -66,7 +66,7 @@ namespace ChatClientApp
             using (HttpClient client = new HttpClient())
             {
                 //ustawienie adresu bazowego
-                client.BaseAddress = new Uri("https://localhost:7191/");
+                client.BaseAddress = new Uri("http://192.168.6.25:5000/");
                 //wykonanie żądania GET do endpointu /chat
                 HttpResponseMessage response = client.GetAsync("chat?timestamp="+timestamp).Result;
                 //parsuj odpowiedź jako listę obiektów typu ChatMessage
