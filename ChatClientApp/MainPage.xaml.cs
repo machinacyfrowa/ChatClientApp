@@ -60,6 +60,8 @@ namespace ChatClientApp
         {
             //wygeneruj timestamp w formacie bezpiecznym dla URL
             string timestamp = lastChatRefresh.ToString("o");
+            //"pozbywamy się" znaków specjalnych
+            timestamp = HttpUtility.UrlEncode(timestamp);
             //blok using żeby automatycznie zamknąć klienta po zakończeniu
             using (HttpClient client = new HttpClient())
             {
