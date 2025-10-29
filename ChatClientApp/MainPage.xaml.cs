@@ -31,6 +31,14 @@ namespace ChatClientApp
             string userName = UsernameEntry.Text;
             //wyciągam wiadomość z entry
             string message = ChatEntry.Text;
+            //jeśli wiadomość jest pusta, to nic nie rób
+            if (string.IsNullOrWhiteSpace(message))
+            {
+                DisplayAlert("Błąd", "Nie mogę wysłać pustej wiadomości", "OK");
+                return;
+            }
+                
+
             //resetuję entry
             ChatEntry.Text = string.Empty;
             //placeholder - lokalne demo
@@ -76,7 +84,7 @@ namespace ChatClientApp
                 foreach (ChatMessage message in messages)
                 {
                     Label messageLabel = new Label();
-                    messageLabel.Text = message.Author + ": " + message.Content;
+                    messageLabel.Text = message.Timestamp.ToString() + " " + message.Author + ": " + message.Content;
                     ChatHistory.Children.Add(messageLabel);
                 }
             }

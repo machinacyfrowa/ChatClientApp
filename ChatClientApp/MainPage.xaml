@@ -20,22 +20,7 @@
                HorizontalOptions="Fill"/>
         <ScrollView x:Name="ChatScrollView" Grid.Row="1" Grid.Column="0">
             <VerticalStackLayout x:Name="ChatHistory">
-                <Label Text="Test chat entry" />
-                <Label Text="Test chat entry" />
-                <Label Text="Test chat entry" />
-                <Label Text="Test chat entry" />
-                <Label Text="Test chat entry" />
-                <Label Text="Test chat entry" />
-                <Label Text="Test chat entry" />
-                <Label Text="Test chat entry" />
-                <Label Text="Test chat entry" />
-                <Label Text="Test chat entry" />
-                <Label Text="Test chat entry" />
-                <Label Text="Test chat entry" />
-                <Label Text="Test chat entry" />
-                <Label Text="Test chat entry" />
-                <Label Text="Test chat entry" />
-                <Label Text="Test chat entry" />
+
             </VerticalStackLayout>
         </ScrollView>
         <Grid
