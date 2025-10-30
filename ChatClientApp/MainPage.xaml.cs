@@ -49,6 +49,8 @@ namespace ChatClientApp
             {
                 //ustawienie adresu bazowego
                 client.BaseAddress = new Uri("http://192.168.6.25:5000/");
+                //dodaj nagłówek Authorization z jakąś wartością (np. tokenem)
+                client.DefaultRequestHeaders.Add("Authorization", "Bearer superTajnyToken");
                 //stwórz obiekt ChatMessage
                 ChatMessage chatMessage = new ChatMessage
                 {
@@ -75,6 +77,8 @@ namespace ChatClientApp
             {
                 //ustawienie adresu bazowego
                 client.BaseAddress = new Uri("http://192.168.6.25:5000/");
+                //dodaj nagłówek Authorization z jakąś wartością (np. tokenem)
+                client.DefaultRequestHeaders.Add("Authorization", "Bearer superTajnyToken");
                 //wykonanie żądania GET do endpointu /chat
                 HttpResponseMessage response = client.GetAsync("chat?timestamp="+timestamp).Result;
                 //parsuj odpowiedź jako listę obiektów typu ChatMessage
